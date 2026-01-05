@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منظمتي الشخصية - هديتك المميزة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- رأس الموقع -->
+    <header>
+        <div class="container">
+            <h1><i class="fas fa-gift"></i> منظمتي الشخصية</h1>
+            <p class="subtitle">هدية خاصة لروحك الجميلة... مكانك الآمن لتنظيم حياتك، تطوير مهاراتك، وتسجيل يومياتك</p>
+        </div>
+    </header>
+    
+    <!-- رسالة الهدية -->
+    <div class="container">
+        <div class="gift-message">
+            <h3>عزيزتي البنوتة المميزة 💕</h3>
+            <p>مبروك التخرج! هذه هديتك المميزة... مساحتك الخاصة الآمنة لتنظيم أفكارك، تخطيط أهدافك، وتطوير مهاراتك الجميلة. كل ما تكتبيه هنا بيكون خاص جدًا ويحفظ على هاتفك فقط. أتمنى لك رحلة نمو رائعة مليئة بالإنجازات!</p>
+        </div>
+    </div>
+    
+    <!-- التنقل بين الأقسام -->
+    <div class="container">
+        <div class="tabs">
+            <div class="tab active" data-tab="planning">
+                <i class="fas fa-calendar-alt"></i> تنظيم الحياة
+            </div>
+            <div class="tab" data-tab="skills">
+                <i class="fas fa-star"></i> مهاراتي
+            </div>
+            <div class="tab" data-tab="diary">
+                <i class="fas fa-book"></i> يومياتي الخاصة
+            </div>
+        </div>
+    </div>
+    
+    <!-- الأقسام الرئيسية -->
+    <div class="container">
+        <!-- قسم تنظيم الحياة -->
+        <section id="planning" class="section active">
+            <h2><i class="fas fa-tasks"></i> تنظيم الحياة والدراسة</h2>
+            <p>هنا تقدرين تخططين ليومك، أهدافك، وتنظمين وقتك بشكل يريحك ويحقق أحلامك!</p>
+            
+            <div class="input-group">
+                <label for="planDate"><i class="far fa-calendar"></i> تاريخ اليوم</label>
+                <input type="date" id="planDate">
+            </div>
+            
+            <div class="input-group">
+                <label for="planType"><i class="fas fa-bullseye"></i> نوع التخطيط</label>
+                <select id="planType" style="width: 100%; padding: 15px; border-radius: var(--radius); border: 2px solid #f0f0f0; font-size: 1rem; background-color: #fafafa;">
+                    <option value="time">تنظيم الوقت</option>
+                    <option value="goals">تحديد الأهداف</option>
+                    <option value="stress">إدارة الضغط</option>
+                    <option value="study">تنظيم الدراسة</option>
+                    <option value="self">تطوير الذات</option>
+                </select>
+            </div>
+            
+            <div class="input-group">
+                <label for="planContent"><i class="fas fa-edit"></i> خططي لهذا اليوم/الهدف</label>
+                <textarea id="planContent" rows="6" placeholder="اكتبي خططك، أهدافك، أو أي شيء تريدين تنظيمه..."></textarea>
+            </div>
+            
+            <button class="btn btn-save" id="savePlan">
+                <i class="fas fa-save"></i> احفظي تخطيطك
+            </button>
+            
+            <hr style="margin: 40px 0; border: none; border-top: 1px solid #f0f0f0;">
+            
+            <h3><i class="fas fa-history"></i> تخطيطاتك السابقة</h3>
+            <div id="plansList">
+                <!-- هنا تظهر التخطيطات المحفوظة -->
+            </div>
+        </section>
+        
+        <!-- قسم المهارات -->
+        <section id="skills" class="section">
+            <h2><i class="fas fa-gem"></i> مهاراتي الجميلة</h2>
+            <p>مهارات بسيطة وحلوة تساعدك في الحياة والعمل، اكتبي تقدمك فيها وخططك لتطويرها!</p>
+            
+            <div class="input-group">
+                <label for="skillSelect"><i class="fas fa-plus-circle"></i> اختر/أضيفي مهارة</label>
+                <select id="skillSelect" style="width: 100%; padding: 15px; border-radius: var(--radius); border: 2px solid #f0f0f0; font-size: 1rem; background-color: #fafafa;">
+                    <option value="time">مهارات تنظيم الوقت</option>
+                    <option value="planning">مهارات التخطيط اليومي</option>
+                    <option value="stress">إدارة الضغط والتوتر</option>
+                    <option value="confidence">الثقة بالنفس</option>
+                    <option value="communication">التواصل الفعال</option>
+                    <option value="decision">اتخاذ القرارات</option>
+                    <option value="health">عادات صحية ونفسية</option>
+                    <option value="other">مهارة أخرى</option>
+                </select>
+            </div>
+            
+            <div class="input-group">
+                <label for="skillProgress"><i class="fas fa-chart-line"></i> تقدمي في هذه المهارة (من 1 إلى 10)</label>
+                <input type="range" id="skillProgress" min="1" max="10" value="5" style="width: 100%; height: 40px;">
+                <div style="display: flex; justify-content: space-between; margin-top: 5px;">
+                    <span>بدأت للتو</span>
+                    <span id="progressValue">5</span>
+                    <span>متمكنة جدًا</span>
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <label for="skillNotes"><i class="fas fa-lightbulb"></i> ملاحظاتك وتعلمك في هذه المهارة</label>
+                <textarea id="skillNotes" rows="5" placeholder="اكتبي ما تعلمتيه، خططك لتطوير المهارة، أو أي أفكار جميلة..."></textarea>
+            </div>
+            
+            <button class="btn btn-save" id="saveSkill">
+                <i class="fas fa-save"></i> احفظي تقدمك
+            </button>
+            
+            <hr style="margin: 40px 0; border: none; border-top: 1px solid #f0f0f0;">
+            
+            <h3><i class="fas fa-check-circle"></i> مهاراتك وتقدمك فيها</h3>
+            <div class="skills-grid" id="skillsList">
+                <!-- هنا تظهر المهارات المحفوظة -->
+            </div>
+        </section>
+        
+        <!-- قسم اليوميات -->
+        <section id="diary" class="section">
+            <h2><i class="fas fa-heart"></i> يومياتي الخاصة جدًا</h2>
+            <p>مساحتك الآمنة... اكتبي كل ما يجول في خاطرك بحرية تامة. كل شيء هنا خاص جدًا ويحفظ على هاتفك فقط.</p>
+            
+            <div class="input-group">
+                <label for="diaryDate"><i class="far fa-calendar-check"></i> تاريخ اليوم</label>
+                <input type="date" id="diaryDate">
+            </div>
+            
+            <div class="input-group">
+                <label for="diaryTitle"><i class="fas fa-heading"></i> عنوان اليومية (اختياري)</label>
+                <input type="text" id="diaryTitle" placeholder="يوم جميل، فكرة جديدة، إنجاز صغير...">
+            </div>
+            
+            <div class="input-group">
+                <label for="diaryContent"><i class="fas fa-pen-fancy"></i> اكتبي بحرية...</label>
+                <textarea id="diaryContent" rows="10" placeholder="اسكبي أفكارك ومشاعرك هنا بكل أمان..."></textarea>
+            </div>
+            
+            <button class="btn btn-save" id="saveDiary">
+                <i class="fas fa-lock"></i> احفظي يومياتك الآمنة
+            </button>
+            
+            <hr style="margin: 40px 0; border: none; border-top: 1px solid #f0f0f0;">
+            
+            <h3><i class="fas fa-history"></i> يومياتك السابقة</h3>
+            <div id="diaryEntries">
+                <!-- هنا تظهر اليوميات المحفوظة -->
+            </div>
+        </section>
+    </div>
+    
+    <!-- إشعار الحفظ -->
+    <div id="notification" class="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText">تم الحفظ بنجاح!</span>
+    </div>
+    
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <p>هدية خاصة لكِ فقط 💖 | كل البيانات محفوظة على جهازك ولا تصل لأي أحد آخر</p>
+            <p>كل ما تكتبيه هنا يبقى لكِ للأبد في مساحتك الآمنة</p>
+        </div>
+    </footer>
+</body>
+</html>
